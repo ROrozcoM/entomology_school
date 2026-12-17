@@ -13,9 +13,9 @@
     --miel-oscura: #c98a22;
     --crema: #f6efe1;
 
-    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --serif: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
     --sans: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --mono: "Work Sans", system-ui, sans-serif;
 
     --radio: 14px;
     --alto-cabecera: 64px;
@@ -105,8 +105,8 @@ a {
 h1, h2, h3 {
     font-family: var(--serif);
     font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
     text-wrap: balance;
 }
 
@@ -358,7 +358,7 @@ h2 {
     text-shadow: 0 2px 30px rgba(0, 0, 0, 0.4);
 }
 .portada h1 em {
-    font-style: italic;
+    font-style: normal;
     font-weight: 400;
     color: var(--miel);
 }
@@ -366,7 +366,7 @@ h2 {
 .lema {
     margin-top: 1.25rem;
     font-family: var(--serif);
-    font-style: italic;
+    font-style: normal;
     font-size: clamp(1.1rem, 2.6vw, 1.4rem);
     color: rgba(246, 239, 225, 0.85);
 }
@@ -452,7 +452,7 @@ h2 {
     padding: 1.25rem 0;
     border-block: 1px solid var(--linea);
     font-family: var(--serif);
-    font-style: italic;
+    font-style: normal;
     font-weight: 800;
     font-size: clamp(2.5rem, 9vw, 4.5rem);
     line-height: 1;
@@ -603,7 +603,7 @@ h2 {
 }
 .pie__lema {
     font-family: var(--serif);
-    font-style: italic;
+    font-style: normal;
     color: var(--texto-suave);
 }
 .pie__legal {
@@ -687,3 +687,6 @@ h2 {
         translate: none;
     }
 }
+
+/* Etiquetas en versalitas con la sans */
+.etiqueta, .carnet__num, .pop__tit, .mapa-ficha p span { font-weight: 600; }
