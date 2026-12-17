@@ -79,7 +79,7 @@ if ("IntersectionObserver" in window) {
     secciones.forEach((s) => obsSecciones.observe(s));
 
     // ---------- Aparición suave al hacer scroll ----------
-    const animables = document.querySelectorAll(".seccion__cabecera, .carnet, .historia h2, .grito, .formulario");
+    const animables = document.querySelectorAll(".seccion__cabecera, .carnet, .historia h2, .grito");
     const obsAparece = new IntersectionObserver((entradas) => {
         entradas.forEach((entrada) => {
             if (!entrada.isIntersecting) return;
