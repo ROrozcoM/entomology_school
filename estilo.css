@@ -690,3 +690,202 @@ h2 {
 
 /* Etiquetas en versalitas con la sans */
 .etiqueta, .carnet__num, .pop__tit, .mapa-ficha p span { font-weight: 600; }
+
+/* =========================================================
+   MAPA "DÓNDE SE MUEVEN"
+   ========================================================= */
+
+.mapa-seccion {
+    background: var(--bg-2);
+    border-top: 1px solid var(--linea);
+}
+
+.mapa-selector {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.25rem 0 1rem;
+    margin-bottom: 0.25rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+.mapa-selector::-webkit-scrollbar { display: none; }
+
+.chip {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.3rem 1rem 0.3rem 0.35rem;
+    border-radius: 999px;
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    color: var(--texto);
+    font: 500 0.9rem var(--sans);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.chip:first-child { padding-left: 1rem; }
+.chip[aria-pressed="true"] {
+    background: var(--miel);
+    border-color: var(--miel);
+    color: #1a1206;
+}
+@media (hover: hover) {
+    .chip:hover { border-color: rgba(230, 168, 62, 0.6); }
+}
+
+.mapa {
+    height: min(68svh, 560px);
+    min-height: 380px;
+    border-radius: var(--radio);
+    border: 1px solid var(--linea);
+    overflow: hidden;
+    background: #0e0d0b;
+    z-index: 0;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--miel);
+    background: var(--superficie);
+    flex: 0 0 auto;
+}
+.avatar--iniciales {
+    display: inline-grid;
+    place-items: center;
+    font: 600 0.75rem var(--mono);
+    color: var(--miel);
+}
+.avatar--mini { width: 32px; height: 32px; border-width: 1.5px; }
+.avatar--grande { width: 52px; height: 52px; border-width: 3px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); }
+.avatar--grande.avatar--iniciales { font-size: 1rem; }
+
+/* Marcadores */
+.pin { background: none; border: 0; }
+.pin__caras {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+}
+.pin__caras .avatar + .avatar { margin-left: -12px; }
+.pin__mas {
+    margin-left: -8px;
+    min-width: 30px;
+    height: 26px;
+    padding: 0 6px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--miel);
+    color: #1a1206;
+    font: 600 0.72rem var(--mono);
+}
+.pin__nombre {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 50%;
+    translate: -50% 0;
+    white-space: nowrap;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(20, 17, 13, 0.85);
+    color: var(--crema);
+    font: 500 0.7rem var(--sans);
+    pointer-events: none;
+}
+.pin--zona .pin__punto {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--miel);
+    border: 3px solid #1a1206;
+    box-shadow: 0 0 0 6px rgba(230, 168, 62, 0.25);
+}
+.pin--origen .pin__nombre { color: var(--miel); }
+
+/* Popups */
+.pop-wrap .leaflet-popup-content-wrapper,
+.pop-wrap .leaflet-popup-tip {
+    background: var(--superficie);
+    color: var(--texto);
+    border: 1px solid var(--linea);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+.pop-wrap .leaflet-popup-content-wrapper { border-radius: 12px; }
+.pop-wrap .leaflet-popup-content { margin: 14px 16px; font: 400 0.9rem/1.45 var(--sans); }
+.pop-wrap a.leaflet-popup-close-button { color: var(--texto-suave); }
+.pop__lugar { font: 600 1.15rem var(--serif); margin-bottom: 0.4rem !important; }
+.pop__tit {
+    margin: 0.6rem 0 0.35rem !important;
+    font: 500 0.68rem var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--miel);
+}
+.pop ul { list-style: none; padding: 0; display: grid; gap: 0.4rem; max-height: 220px; overflow-y: auto; }
+.pop li { display: flex; align-items: center; gap: 0.55rem; }
+.pop li span { display: grid; }
+.pop li em { color: var(--texto-suave); font-size: 0.82rem; }
+.pop p { margin: 0; }
+
+/* Ficha de la persona elegida */
+.mapa-ficha {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--superficie);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+}
+.mapa-ficha[hidden] { display: none; }
+.ficha__nombre { font: 600 1.25rem var(--serif); margin-bottom: 0.2rem; }
+.mapa-ficha p span {
+    font: 500 0.68rem var(--mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--miel);
+    margin-right: 0.35rem;
+}
+
+/* Controles de Leaflet en tono oscuro */
+.leaflet-bar a {
+    background: var(--superficie);
+    color: var(--texto);
+    border-bottom-color: var(--linea);
+    width: 36px !important;
+    height: 36px !important;
+    line-height: 36px !important;
+}
+.leaflet-bar a:hover { background: #2d261e; color: var(--texto); }
+.leaflet-control-attribution {
+    background: rgba(20, 17, 13, 0.75) !important;
+    color: #8a7f6d !important;
+    font-size: 10px;
+}
+.leaflet-control-attribution a { color: var(--texto-suave) !important; }
+.leaflet-container { font-family: var(--sans); }
+
+/* Oscurecer y templar las teselas de OSM */
+.mapa .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.78) contrast(0.92) saturate(0.35) sepia(0.25);
+}
+/* Leaflet fuerza width:auto en las imágenes de marcadores */
+.leaflet-container .leaflet-marker-pane img.avatar { width: 34px; height: 34px; }
+.leaflet-container .leaflet-marker-pane img.avatar--grande { width: 52px; height: 52px; }
+.leaflet-container .leaflet-popup-pane img.avatar--mini,
+.leaflet-container .leaflet-marker-pane img.avatar--mini { width: 32px; height: 32px; }
+/* En la vista general los nombres los pone el propio mapa; el popup da el detalle */
+.mapa--todos .pin__nombre { display: none; }

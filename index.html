@@ -26,6 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Work+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
     <link rel="stylesheet" href="estilo.css">
 
     <!-- Google tag (gtag.js) -->
@@ -54,6 +55,7 @@
                 <a href="#historia">La historia</a>
                 <a href="#fundadores">Fundadores</a>
                 <a href="#colegiados">Colegiados</a>
+                <a href="#mapa-seccion" class="nav__cta">Dónde se mueven</a>
             </nav>
         </div>
     </header>
@@ -403,6 +405,20 @@
                 </div>
             </div>
         </section>
+
+        <!-- MAPA -->
+        <section class="seccion mapa-seccion" id="mapa-seccion">
+            <div class="contenedor">
+                <header class="seccion__cabecera">
+                    <p class="etiqueta">Ámbito territorial</p>
+                    <h2>Dónde se mueven</h2>
+                    <p class="seccion__intro">De dónde es cada entomólogo y dónde ejerce. Elige a uno para seguirle la pista.</p>
+                </header>
+                <div class="mapa-selector" id="mapa-selector" aria-label="Elegir entomólogo"></div>
+                <div class="mapa" id="mapa" aria-label="Mapa de entomólogos"></div>
+                <div class="mapa-ficha" id="mapa-ficha" hidden></div>
+            </div>
+        </section>
     </main>
 
     <!-- PIE -->
@@ -417,5 +433,8 @@
     </footer>
 
     <script src="script.js" defer></script>
+    <script src="vendor/leaflet/leaflet.js" defer></script>
+    <script src="mapa-datos.js" defer></script>
+    <script src="mapa.js" defer></script>
 </body>
 </html>
