@@ -61,5 +61,5 @@ const ENTOMOLOGOS = [
     { nombre: "Isaías López",         foto: "img/web/isaias.jpg",              origen: "cordoba",   practica: [{ lugar: "valencia" }, { lugar: "cordoba", nota: "Colegio Sansueña" }] },
     { nombre: "Ricardo López-Crespo", foto: "img/web/riki.jpg",                origen: "cordoba",   practica: [{ lugar: "cordoba" }] },
     { nombre: "Guillermo Polonio",    foto: "img/web/polonio2.jpg",            origen: "cordoba",   practica: [{ lugar: "cordoba" }, { lugar: "sevilla" }] },
-    { nombre: "Fernando Soto",        foto: "",                                origen: "cordoba",   practica: [{ lugar: "cordoba" }, { lugar: "sevilla" }] },
+    { nombre: "Fernando Soto",        foto: "img/web/fernando-cara.jpg",       origen: "cordoba",   practica: [{ lugar: "cordoba" }, { lugar: "sevilla" }] },
 ];
