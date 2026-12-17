@@ -1,51 +1,98 @@
-let menuVisible = false;
+document.documentElement.classList.add("js");
 
-// Función que oculta o muestra el menu
-function mostrarOcultarMenu() {
-    if (menuVisible) {
-        document.getElementById("nav").classList ="";
-        menuVisible = false;
-    } else {
-        document.getElementById("nav").classList ="responsive";
-        menuVisible = true;
-    }
+// ---------- Menú móvil ----------
+const cabecera = document.getElementById("cabecera");
+const menuBtn = document.getElementById("menu-btn");
+const nav = document.getElementById("nav");
+
+function cerrarMenu() {
+    cabecera.classList.remove("abierta");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Abrir menú");
 }
 
-function seleccionar() {
-    // Ocultar el menu una vez que se selecciona una opción
-    document.getElementById("nav").classList = "";
-    menuVisible = false;
-}
-
-// Función que aplica las animaciones de las habilidades
-function efectoHabilidades() {
-    var skills = document.getElementById("skills");
-    var distancia_skills = window.innerHeight - skills.getBoundingClientRect().top;
-    if (distancia_skills >= 300) {
-        let habilidades = document.getElementsByClassName("progreso");
-        habilidades[0].classList.add("python");
-        habilidades[1].classList.add("htmlcss");
-        habilidades[2].classList.add("qgis");
-        habilidades[3].classList.add("imageanalysis");
-        habilidades[4].classList.add("enginecode");
-        habilidades[5].classList.add("comunicacion");
-        habilidades[6].classList.add("trabajo");
-        habilidades[7].classList.add("creatividad");
-        habilidades[8].classList.add("dedicacion");
-        habilidades[9].classList.add("proyect");
-    }
-}
-
-// Detectar el scrolling para aplicar la animación de la barra de habilidades
-window.onscroll = function() {
-    efectoHabilidades();
-}; 
-
-$(document).ready(function(){
-    $('.carousel-container').slick({
-        autoplay: true, // Autoplay activado
-        autoplaySpeed: 2000, // Velocidad de cambio de imagen en milisegundos
-        arrows: false, // Ocultar las flechas de navegación
-        dots: true // Mostrar los puntos de navegación
-    });
+menuBtn.addEventListener("click", () => {
+    const abierto = cabecera.classList.toggle("abierta");
+    menuBtn.setAttribute("aria-expanded", String(abierto));
+    menuBtn.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
 });
+
+nav.addEventListener("click", (e) => {
+    if (e.target.closest("a")) cerrarMenu();
+});
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") cerrarMenu();
+});
+
+document.addEventListener("click", (e) => {
+    if (cabecera.classList.contains("abierta") && !cabecera.contains(e.target)) cerrarMenu();
+});
+
+// ---------- Cabecera con fondo al hacer scroll ----------
+function actualizarCabecera() {
+    cabecera.classList.toggle("con-fondo", window.scrollY > 40);
+}
+window.addEventListener("scroll", actualizarCabecera, { passive: true });
+actualizarCabecera();
+
+// ---------- Número de colegiado automático (los fundadores son 001-003) ----------
+document.querySelectorAll("#lista-colegiados .carnet").forEach((carnet, i) => {
+    const num = carnet.querySelector(".carnet__num");
+    if (num && !num.textContent.trim()) {
+        num.textContent = "Colegiado nº " + String(i + 4).padStart(3, "0");
+    }
+});
+
+// ---------- "Leer más" en biografías largas ----------
+document.querySelectorAll(".carnet__bio").forEach((bio) => {
+    bio.classList.add("recortada");
+    // Solo añadimos el botón si de verdad el texto no cabe
+    if (bio.scrollHeight - bio.clientHeight < 4) {
+        bio.classList.remove("recortada");
+        return;
+    }
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "leer-mas";
+    boton.textContent = "Leer más";
+    boton.setAttribute("aria-expanded", "false");
+    boton.addEventListener("click", () => {
+        const recortada = bio.classList.toggle("recortada");
+        boton.textContent = recortada ? "Leer más" : "Leer menos";
+        boton.setAttribute("aria-expanded", String(!recortada));
+    });
+    bio.after(boton);
+});
+
+// ---------- Enlace activo en el menú ----------
+const enlaces = [...nav.querySelectorAll("a[href^='#']")];
+const secciones = enlaces.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+if ("IntersectionObserver" in window) {
+    const obsSecciones = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+            if (!entrada.isIntersecting) return;
+            enlaces.forEach((a) => a.classList.toggle("activo", a.getAttribute("href") === "#" + entrada.target.id));
+        });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    secciones.forEach((s) => obsSecciones.observe(s));
+
+    // ---------- Aparición suave al hacer scroll ----------
+    const animables = document.querySelectorAll(".seccion__cabecera, .carnet, .historia h2, .grito, .formulario");
+    const obsAparece = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+            if (!entrada.isIntersecting) return;
+            entrada.target.classList.add("visible");
+            obsAparece.unobserve(entrada.target);
+        });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    animables.forEach((el) => {
+        el.classList.add("aparece");
+        obsAparece.observe(el);
+    });
+}
+
+// ---------- Año del pie ----------
+const anio = document.getElementById("anio");
+if (anio) anio.textContent = new Date().getFullYear();

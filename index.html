@@ -1,436 +1,466 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Colegio Oficial de Entomólogos del Mundo</title>
+    <meta name="description" content="Sociedad de amigos fundada en Rabanales (Córdoba) para quienes de todo saben y de nada entienden. Historia, fundadores y colegiados.">
+    <meta name="theme-color" content="#14110d">
+
+    <!-- Vista previa al compartir (WhatsApp, Telegram, redes) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Colegio Oficial de Entomólogos del Mundo">
+    <meta property="og:description" content="De todo saben y de nada entienden. Conoce a los fundadores y a los colegiados.">
+    <meta property="og:url" content="https://entomologosdelmundo.netlify.app/">
+    <meta property="og:image" content="https://entomologosdelmundo.netlify.app/img/web/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="img/favicon_2.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="manifest" href="img/site.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="estilo.css">
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8JWQ7KF1YB"></script>
     <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-8JWQ7KF1YB');
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-8JWQ7KF1YB');
     </script>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css" integrity="sha512-1sCRPdkRXhBV2PBLUdRb4tMg1w2YPf37qatUFeS7zlBy7jJI8Lf4VHwWfZZfpXtYSLy85pkm9GaYVYMfw5BC1A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="img/favicon_2.ico" rel="icon" type="image/x-icon" />
-    <title>Sobre el entomologo</title>
-    <link rel="stylesheet" href="estilo.css">
-    <!-- Incluir la biblioteca Slick Carousel CSS -->
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.css"/>
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.css"/>
 </head>
 <body>
-    <!-- MENU ENCABEZADO -->
-    <div class="contenedor-header">
-        <header>
-            <nav id="nav">
-                <ul>
-                    <li><a href="#inicio" onclick="seleccionar()">INICIO</a></li>
-                    <li><a href="#aboutme" onclick="seleccionar()">SOBRE EL ENTOMOLOGO</a></li>
-                    <li><a href="#premios" onclick="seleccionar()">MIEMBROS FUNDADORES</a></li>
-                    <li><a href="#portfolio" onclick="seleccionar()">ACTUALES MIEMBROS</a></li>
-                    <li><a href="#contact" onclick="seleccionar()">CONTACTO</a></li>
-                </ul>
+    <a class="saltar" href="#historia">Saltar al contenido</a>
+
+    <!-- CABECERA -->
+    <header class="cabecera" id="cabecera">
+        <div class="cabecera__inner">
+            <a class="marca" href="#inicio" aria-label="Inicio">
+                <img src="img/web/logo.png" alt="" width="36" height="34">
+                <span>C.O.E.M.</span>
+            </a>
+            <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav" id="nav" aria-label="Principal">
+                <a href="#historia">La historia</a>
+                <a href="#fundadores">Fundadores</a>
+                <a href="#colegiados">Colegiados</a>
+                <a href="#contacto" class="nav__cta">Contacto</a>
             </nav>
-            <div class="nav-responsive" onclick="mostrarOcultarMenu()">
-                <i class="fa-solid fa-bars"></i>
-            </div>
-        </header>
-    </div>
-
-    <!-- SECCION INICIO -->
-    <section id="inicio" class="inicio">
-        <div class="contenido-banner">
-            <div class="contenedor-img">
-                <img src="img/dereplicate_nb.png" alt="">
-            </div>
-            <h1>COLEGIO OFICIAL DE ENTOMÓLOGOS DEL MUNDO</h1>
-            <!-- <h2>Agriculture Engineer - Data Scienscist Agriculture</h2> -->
-            <div class="redes">
-                <a href=""><i class="fa-brands fa-github"></i></a>
-                <a href=""><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href=""><i class="fa fa-twitter"></i></a>
-                <a href="#"><i class="fa-solid fa-rss"></i></a>
-            </div>
         </div>
-    </section>
+    </header>
 
-    <!-- SECCION ABOUT ME -->
-    <section id="aboutme" class="aboutme">
-        <div class="contenido-seccion">
-            <h2>La Fundación del Colegio Oficial de Entomólogos del Mundo</h2>
-            <p>La historia de la creación del Colegio Oficial de Entomólogos del Mundo comenzó 
-                en un aula del Campus de Rabanales, en Córdoba. <span>Juanele Millán y Rafa Orozco</span>, amigos de la infancia y estudiantes de 
-                Ingeniería Agroalimentaria, estaban inmersos en una agotadora jornada de clases. Aquel día en particular, la asignatura 
-                de Entomología, aunque fascinante, se les hacía interminable. Sin embargo, una revelación durante la lección cambiaría
-                su perspectiva y les llevaría a una divertida y memorable aventura.</p>
-
-            <p>El profesor estaba explicando la vasta diversidad del mundo de los insectos: la increíble proporción de especies de 
-                insectos en comparación con el resto del reino animal y la asombrosa variedad de clases, familias y comportamientos
-                de estos diminutos seres. Juanele y Rafa se dieron cuenta de lo complicado y exigente que debía ser el campo de
-                la entomología. Quien se dedicara a esta ciencia debía poseer un conocimiento profundo y detallado, teniendo en
-                cuenta la existencia de insectos parasitarios, beneficiosos, depredadores, plaga-repelentes, y la diversidad en
-                sus formas de reproducción y de interacción con el entorno.</p>
-
-            <p>La revelación les llevó a recordar una discusión del día anterior con otro amigo, <span>Javier Matala</span>, conocido como
-                "el Presi" por su cargo la peña "Lances de San Rafael". Javi tenía la peculiaridad de querer siempre llevar la razón, un "maestro liendre" como se dice 
-                en España: de todo sabe y de nada entiende. La conversación había sido sobre un tema en el que el Presi parecía 
-                tenerlo todo bajo control, aunque Juanele y Rafa sospechaban que podría estar inventándose gran parte de sus 
-                afirmaciones solo para ganar la discusión.</p>
-
-            <h3>El Nacimiento de "Los Entomólogos"</h3>
-            <br>
-            <p>Mientras el profesor seguía con su explicación sobre insectos, Juanele y Rafa comenzaron a reírse al pensar que 
-                Javi podría ser apodado "entomólogo". En su mente, la comparación era hilarante: si un entomólogo debía saber 
-                tantísimo, entonces Javi, que parecía saber de todo, bien podría recibir ese título, aunque fuese de manera irónica. 
-                Decidieron llamarlo "entomólogo" de manera amistosa y divertida.</p>
-            
-            <p>El mote pegó inmediatamente. No pasó mucho tiempo antes de que Juanele y Rafa, conocidos por ser igual de testarudos y cabezones
-                que el Presi, comenzaran a llamarse "entomólogos" entre ellos mismos. Así nació el grupo de amigos "Los Entomólogos".</p>
-
-            <p>La broma no se quedó solo entre los tres amigos. El término "entomólogo" comenzó a aplicarse a cualquiera que se comportara de 
-                manera similar: esos amigos que siempre tienen algo que decir sobre cualquier tema, ya sea con conocimiento real o solo 
-                aparentando saber. Cada vez que alguien en su grupo de conocidos daba un discurso, fuera verídico o no, siempre había alguien 
-                que lo señalaba y exclamaba entre risas: ¡Entomólogo!</p>
-
-            <h3>Un Honor Friki y Simbólico</h3>
-            <br>
-            <p>La broma creció tanto que decidieron formalizarla de manera simbólica y divertida. Así, Juanele, Rafa y Javi fundaron 
-                el Colegio Oficial de Entomólogos del Mundo. Este "colegio" no era una institución académica ni profesional, sino una 
-                sociedad de amigos con un sentido del humor peculiar. Los miembros fundadores tienen el "poder" de admitir a nuevos miembros 
-                que consideren buenos candidatos para ser "entomólogos".</p>
-            <p>Ser parte del Colegio Oficial de Entomólogos del Mundo es un honor simbólico y un distintivo de buen cabezón. 
-                Los miembros no pueden dejar de practicar la "entomología" en su sentido más amplio: discutir, opinar y, sobre todo, 
-                mentir un poco. Cada nuevo "entomólogo" debe conocer 
-                la historia y estar dispuesto a perpetuar la tradición por dondequiera que fuese.</p>               
-
-        </div>
-    </section>
-
-
-
-    <!-- SECCION PREMIOS -->
-    <section id="premios" class="premios">
-        <div class="contenido-seccion">
-          <h2>MIEMBROS FUNDADORES</h2>
-          <div class="fila-premios">
-            <div class="flip-card">
-              <div class="flip-card-inner">
-                <div class="flip-card-front">
-                  <img src="img/rafda2.jpg" alt="Avatar" style="width:500px;height:500px;">
-                  <div class="texto-superpuesto">
-                    <!-- <h3>January 2023</h3>-->
-                    <!-- <p>Ricardo López-Crespo Award to STIMA2 Project</p>-->
-                  </div>
+    <main>
+        <!-- PORTADA -->
+        <section class="portada" id="inicio">
+            <div class="portada__contenido">
+                <div class="sello">
+                    <img src="img/web/logo.png" alt="Escudo del Colegio: una avispa dentro de un círculo" width="320" height="300">
                 </div>
-                <div class="flip-card-back">
-                  <p>Ingeniero Agrónomo. Yo soy el puto amo</p> 
-
+                <p class="antetitulo">Fundado en Rabanales · Córdoba</p>
+                <h1>Colegio Oficial de <em>Entomólogos</em> del Mundo</h1>
+                <p class="lema">De todo saben y de nada entienden.</p>
+                <div class="portada__acciones">
+                    <a class="boton boton--primario" href="#historia">Conoce la historia</a>
+                    <a class="boton boton--secundario" href="#colegiados">Ver colegiados</a>
                 </div>
-              </div>
-              <br>
-                <h3>Rafa Orozco</h3>
             </div>
-            <br>
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                  <div class="flip-card-front">
-                    <img src="img/matsala.jpg" alt="Avatar" style="width:400px;height:500px;">
-                    <div class="texto-superpuesto">
-                      
-                    </div>
-                  </div>
-                  <div class="flip-card-back">
-                    <p>Pasó de la caza clandestina en tierras alcoleanas a presidir la peña 
-                        montera más exclusiva de Córdoba, donde solo habla de venados grandes y monterías con catering. 
-                        Cambió las aulas por los portales inmobiliarios y, contra todo pronóstico, es el que más billetes maneja del colegio de entomólogos: nuestro seguro económico. Nieto de 
-                        Guinea Ecuatorial y rubias europeas, 
-                        su genética es de pinta de Kulala y piel de turista noruego (una cosa mu rara). 
-                        Ultra del Córdoba, de derechas sin complejos también conocido por su tono paternal cuando alguien se equivoca: 
-                        “Ahora te voy a decir yo cómo se hace…”. Ahora ya no bebe, pero en su día lo conocían como Javi 
-                        Potter, el auténtico Tiburón de Alcolea.</p> 
+            <a class="portada__bajar" href="#historia" aria-label="Bajar a la historia">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+        </section>
 
-                  </div>
-                </div>
-                <br>
-                <h3>Javier Matala</h3>
-              </div>
-            <br>
-            <div class="flip-card">
-              <div class="flip-card-inner">
-                <div class="flip-card-front">
-                  <img src="img/juenele.jpeg" alt="Avatar" style="width:400px;height:500px;">
-                  <div class="texto-superpuesto">
-                  </div>
-                </div>
-                <div class="flip-card-back">
-                  <p>Ingeniero Agrónomo y zoólogo de confianza dudosa. De convicciones sólidas y cráneo sobredimensionado (tanto por fuera como por dentro)
-                    , lleva la terquedad como bandera. Se enfada si le llevas la contraria, aunque luego te acabe dando la razón por dentro… 
-                    semanas después y sin admitirlo jamás. Si hay una discusión, no la gana: la atrinchera. En tiempos mejores, formó con Juanito la dupla más  
-                    y bebedora de Barceló que ha visto la provincia. Ahora va de reformado, pero cuando cae… cae como un piano desde un quinto.
-                Dice saber mucho de ornitología, pero la mitad de los pájaros que menciona no existen ni en los documentales. </p> 
-                </div>
-              </div>
-              <br>
-                <h3>Juanele Millán</h3>
+        <!-- HISTORIA -->
+        <section class="seccion historia" id="historia">
+            <div class="contenedor contenedor--texto">
+                <p class="etiqueta">Acta fundacional</p>
+                <h2>La fundación del Colegio</h2>
+
+                <p class="capitular">La historia de la creación del Colegio Oficial de Entomólogos del Mundo comenzó
+                    en un aula del Campus de Rabanales, en Córdoba. <strong>Juanele Millán y Rafa Orozco</strong>, amigos de la infancia y estudiantes de
+                    Ingeniería Agroalimentaria, estaban inmersos en una agotadora jornada de clases. Aquel día en particular, la asignatura
+                    de Entomología, aunque fascinante, se les hacía interminable. Sin embargo, una revelación durante la lección cambiaría
+                    su perspectiva y les llevaría a una divertida y memorable aventura.</p>
+
+                <p>El profesor estaba explicando la vasta diversidad del mundo de los insectos: la increíble proporción de especies de
+                    insectos en comparación con el resto del reino animal y la asombrosa variedad de clases, familias y comportamientos
+                    de estos diminutos seres. Juanele y Rafa se dieron cuenta de lo complicado y exigente que debía ser el campo de
+                    la entomología. Quien se dedicara a esta ciencia debía poseer un conocimiento profundo y detallado, teniendo en
+                    cuenta la existencia de insectos parasitarios, beneficiosos, depredadores, plaga-repelentes, y la diversidad en
+                    sus formas de reproducción y de interacción con el entorno.</p>
+
+                <p>La revelación les llevó a recordar una discusión del día anterior con otro amigo, <strong>Javier Matala</strong>, conocido como
+                    "el Presi" por su cargo en la peña "Lances de San Rafael". Javi tenía la peculiaridad de querer siempre llevar la razón, un "maestro liendre" como se dice
+                    en España: de todo sabe y de nada entiende. La conversación había sido sobre un tema en el que el Presi parecía
+                    tenerlo todo bajo control, aunque Juanele y Rafa sospechaban que podría estar inventándose gran parte de sus
+                    afirmaciones solo para ganar la discusión.</p>
+
+                <h3>El nacimiento de "Los Entomólogos"</h3>
+
+                <p>Mientras el profesor seguía con su explicación sobre insectos, Juanele y Rafa comenzaron a reírse al pensar que
+                    Javi podría ser apodado "entomólogo". En su mente, la comparación era hilarante: si un entomólogo debía saber
+                    tantísimo, entonces Javi, que parecía saber de todo, bien podría recibir ese título, aunque fuese de manera irónica.
+                    Decidieron llamarlo "entomólogo" de manera amistosa y divertida.</p>
+
+                <p>El mote pegó inmediatamente. No pasó mucho tiempo antes de que Juanele y Rafa, conocidos por ser igual de testarudos y cabezones
+                    que el Presi, comenzaran a llamarse "entomólogos" entre ellos mismos. Así nació el grupo de amigos "Los Entomólogos".</p>
+
+                <p>La broma no se quedó solo entre los tres amigos. El término "entomólogo" comenzó a aplicarse a cualquiera que se comportara de
+                    manera similar: esos amigos que siempre tienen algo que decir sobre cualquier tema, ya sea con conocimiento real o solo
+                    aparentando saber. Cada vez que alguien en su grupo de conocidos daba un discurso, fuera verídico o no, siempre había alguien
+                    que lo señalaba y exclamaba entre risas:</p>
+
+                <blockquote class="grito">¡Entomólogo!</blockquote>
+
+                <h3>Un honor friki y simbólico</h3>
+
+                <p>La broma creció tanto que decidieron formalizarla de manera simbólica y divertida. Así, Juanele, Rafa y Javi fundaron
+                    el Colegio Oficial de Entomólogos del Mundo. Este "colegio" no era una institución académica ni profesional, sino una
+                    sociedad de amigos con un sentido del humor peculiar. Los miembros fundadores tienen el "poder" de admitir a nuevos miembros
+                    que consideren buenos candidatos para ser "entomólogos".</p>
+
+                <p>Ser parte del Colegio Oficial de Entomólogos del Mundo es un honor simbólico y un distintivo de buen cabezón.
+                    Los miembros no pueden dejar de practicar la "entomología" en su sentido más amplio: discutir, opinar y, sobre todo,
+                    mentir un poco. Cada nuevo "entomólogo" debe conocer
+                    la historia y estar dispuesto a perpetuar la tradición por dondequiera que fuese.</p>
             </div>
-          </div>
-        </div>
-      </section>
-      
-    <!-- SECCION PORTFOLIO -->
-    <section id="portfolio" class="portfolio">
-        <div class="contenido-seccion">
-            <h2>MIEMBROS ACTUALES</h2>
-            <div class="galeria">
-                <div class="proyecto">
-                    <img src="img/migue.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Miguel García</h3>
-                        <p>Médico de Familia. Especialista en contar historias de dudosa veracidad y siempre al más mínimo detalle,
-                            un chapas pero buena gente
-                        </p>
-                    </div>
-                </div>
-                <div class="proyecto">
-                    <img src="img/alex2.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Alejandro Rodríguez</h3>
-                        <p>Abogado. De pensamientos intrusivos peligrosos, es un gran estudioso de cualquier tema y no tiene reparo
-                            en estudiarse una noche un tema para darte la chapa al siguiente.
-                        </p>
-                    </div>
-                </div>
-                <div class="proyecto">
-                    <img src="img/IMG-20240610-WA0015.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Antonio Montilla</h3>
-                        <p>Ingeniero Agrónomo. Caballista, cocinero y asistente oficial de cualquier foro o congreso donde vayan autoridades del sector.
-                            Conocido como "El Marqués de Majaneque", nunca te deja indiferente.
-                        </p>
-                    </div>
-                </div>
-                <div class="proyecto">
-                    <img src="img/sergio.jpeg" alt="">
-                    <div class="overlay">
-                        <h3>Sergio Bellido</h3>
-                        <p>Ingeniero Industrial. Culo inquieto y resolutivo, de enreo fácil hasta las 5 de la mañana contando mentiras</p>
-                    </div>
-                </div>
-                <div class="proyecto">
-                    <img src="img/gonza.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Alvaro González</h3>
-                        <p>Innegiero Industrial. Todavía no sabemos lo que es, sigue mintiendo. Dice que trabaja en Madrid pero sospechamos que lo tienen en algún sótano de
-                            la ciudad y solo lo dejan salir para las vacaciones a gastar dinero.
-                        </p>
-                    </div>
-                </div>
-                <div class="proyecto">
-                    <img src="img/floren.jpg" alt="">
-                    <div class="overlay">
-                        <h3>El tito Floren</h3>
-                        <p>Padre de todos nosotros, no le hemos podido dar todavía el carnet pero está en camino</p>
-                    </div>
-                </div>
-                <div class="proyecto">
-                    <img src="img/pepiu.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Pepillo de la Peña</h3>
-                        <p>Ingeniero Mecánico. Especialista en la Segunda Guerra Mundial, ofrece discusiones de alta intensidad en las que
-                            suele usar su derecho a la veracidad del 100% de su tarjeta. De fácil enfado pero carácter amigable y hospitalario siempre.
-                        </p>
-                    </div>
-                </div>
-                <div class="proyecto">
-                    <img src="img/cesar.jpg" alt="">
-                    <div class="overlay">
-                        <h3>César Navarro</h3>
-                        <p>Ingeniero Agrónomo. CordoJerezano y amante de la buena comida, siempre es capaz de inventar una buena historia con tal de estar
-                            alrededor de una barra con cerveza y tapa. Trabajó muchos años en las giras del "Comandante Lara" y ahora se dedica a contarle
-                            esos chistes de cuñao a sus amigos. También hay que agradecerle que vele por nosotros.
-                        </p>
-                    </div>
-                </div>
-                <div class="proyecto">
-                    <img src="img/juanitomoreno.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Juanito Moreno</h3>
-                        <p>Podólogo. De carácter rudo e incansable, nunca deja indiferente a nadie. No duda en usar su potente silbido para hacerse notar 
-                            donde vaya y para el ejercicio del cortejo y posterior apareamiento. Un buen macaco.
-                        </p>
-                    </div>
-                </div>
-                <div class="proyecto">
-                    <img src="img/nacho1.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Nacho Cañete</h3>
-                        <p>Ingeniero Agrónomo. Oficialmente el "apuntaor" (aquel que apunta el acta de la junta, o bien, maruja de nacimiento), siempre tiene el reflejo 
-                            de captar la imagen en el momento preciso para usarlo como mofa también en el momento preciso. Amante del campo y de las 
-                            tradiciones, nunca dice que no a una fiesta de pueblo.
-                        </p>
-                    </div>
-                </div>
-                <div class="proyecto">
-                    <img src="img/juanitosanchez.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Juanito Sánchez</h3>
-                        <p>Rico. Aunque no derrocha entomología como tal, su titularidad en cualquier festejo lo hace digno de estar en el
-                            colegio oficial, ya que no cuenta pero ha escuchado todas y cada una de las mentiras de los demás entomólogos. 
-                            Seguimos sin saber por qué trabaja.
-                        </p>
-                    </div>
-                </div>
-                <div class="proyecto">
-                    <img src="img/agus2.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Agustín Calvo</h3>
-                        <p>Carpintero y Maleante. También conocido como "La sombra de Pedrique", su carrera de novillero se vió truncada por 
-                            el típico esguince de rodilla y desde entonces, comenta sus batallitas de dudosa veracidad que acompaña con cerveza y vino. 
-                            Desgraciadamente el peso de su apellido le está cayendo como una pesada losa, pero siempre estará Turquía.
-                        </p>
-                    </div>
-                </div>
-                <!-- Comienzo de integrante -->
-                <div class="proyecto">
-                    <img src="img/manuel2.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Manuel Moyano</h3>
-                        <p style="font-size: 0.85em;">Gestor Logístico. Aunque su aceptación por la comunidad entomológica ha sido complicada, se caracteriza por el constante deseo de 
-                            conversar sobre bienes e inmuebles, empresas, pero sobre todo fincas de cultivo, siendo capaz de aburrir a su interlocutor en la 
-                            mayoría de las ocasiones. Pese a ser monorrenal aguanta bien la fiesta, aunque hay momentos en los que se hace necesario la 
-                            participación de un intérprete.
-                        </p>
-                    </div>
-                </div>
-                <!-- Final de integrante -->
-                <!-- Comienzo de integrante -->
-                <div class="proyecto">
-                    <img src="img/pablo.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Pablo Ruiz</h3>
-                        <p>Podólogo. Siempre de "picos" pardos, es capaz de convencerte de que cualquiera de tus dolencias proviene de algún problema
-                            en los pies, para posteriormente venderte su plantilla. Un poco chapas pero de un cacho pan.
-                        </p>
-                    </div>
-                </div>
-                <!-- Final de integrante -->
-                <!-- Comienzo de integrante -->
-                <div class="proyecto">
-                    <img src="img/isaias.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Isaías López</h3>
-                        <p style="font-size: 0.75em;"> Filósofo. No hay suficiente página para describir a tan inverosímil individuo, pues su mente viaja en dimensiones 
-                            que ni siquiera el tiempo y el espacio se atreven a tocar. Con una ropa que claramente sigue los principios del caos, 
-                            nuestro querido amigo tiene la capacidad de perderse en sus propios pensamientos... y en las esquinas de su propia casa. 
+        </section>
 
-                            Raro, especial... bueno, al menos así lo catalogaría cualquiera que lo vea caminar de normal fumando de alguna hierba que ni el herbolario
-                            más atrevido conoce. 
-                            Siempre dispuesto a reflexión profunda sobre el sentido de la vida, o 
-                            sobre cómo los pensamientos más profundos siempre llegan después del tercer porro.
-                            
-                            Amigable como pocos, es de esos que te recibe con una sonrisa, un abrazo y una pregunta existencial que te deja dudando si 
-                            deberías haber entrado en su órbita. Pero no te preocupes, si te pierdes en sus teorías sobre el destino y la causalidad, 
-                            siempre te guiará de vuelta... bueno, eventualmente, cuando él también logre recordar cómo volver al tema.
-                        </p>
-                    </div>
+        <!-- FUNDADORES -->
+        <section class="seccion fundadores" id="fundadores">
+            <div class="contenedor">
+                <header class="seccion__cabecera">
+                    <p class="etiqueta">Junta fundadora</p>
+                    <h2>Miembros fundadores</h2>
+                    <p class="seccion__intro">Los tres con potestad para admitir nuevos colegiados. Que Dios nos pille confesados.</p>
+                </header>
+
+                <div class="rejilla rejilla--fundadores">
+                    <article class="carnet carnet--fundador">
+                        <div class="carnet__foto"><img src="img/web/rafda2.jpg" alt="Rafa Orozco" loading="lazy" width="720" height="540"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num">Fundador</p>
+                            <h3>Rafa Orozco</h3>
+                            <p class="carnet__cargo">Ingeniero Agrónomo</p>
+                            <p class="carnet__bio">Yo soy el puto amo.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet carnet--fundador">
+                        <div class="carnet__foto"><img src="img/web/matsala.jpg" alt="Javier Matala" loading="lazy" width="506" height="900"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num">Fundador · El Presi</p>
+                            <h3>Javier Matala</h3>
+                            <p class="carnet__cargo">Presidente de peña montera</p>
+                            <p class="carnet__bio">Pasó de la caza clandestina en tierras alcoleanas a presidir la peña
+                                montera más exclusiva de Córdoba, donde solo habla de venados grandes y monterías con catering.
+                                Cambió las aulas por los portales inmobiliarios y, contra todo pronóstico, es el que más billetes maneja del colegio de entomólogos: nuestro seguro económico. Nieto de
+                                Guinea Ecuatorial y rubias europeas,
+                                su genética es de pinta de Kulala y piel de turista noruego (una cosa mu rara).
+                                Ultra del Córdoba, de derechas sin complejos, también conocido por su tono paternal cuando alguien se equivoca:
+                                “Ahora te voy a decir yo cómo se hace…”. Ahora ya no bebe, pero en su día lo conocían como Javi
+                                Potter, el auténtico Tiburón de Alcolea.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet carnet--fundador">
+                        <div class="carnet__foto"><img src="img/web/juenele.jpg" alt="Juanele Millán" loading="lazy" width="428" height="665"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num">Fundador</p>
+                            <h3>Juanele Millán</h3>
+                            <p class="carnet__cargo">Ingeniero Agrónomo y zoólogo de confianza dudosa</p>
+                            <p class="carnet__bio">De convicciones sólidas y cráneo sobredimensionado (tanto por fuera como por dentro),
+                                lleva la terquedad como bandera. Se enfada si le llevas la contraria, aunque luego te acabe dando la razón por dentro…
+                                semanas después y sin admitirlo jamás. Si hay una discusión, no la gana: la atrinchera. En tiempos mejores, formó con Juanito la dupla más
+                                y bebedora de Barceló que ha visto la provincia. Ahora va de reformado, pero cuando cae… cae como un piano desde un quinto.
+                                Dice saber mucho de ornitología, pero la mitad de los pájaros que menciona no existen ni en los documentales.</p>
+                        </div>
+                    </article>
                 </div>
-                <!-- Final de integrante -->
-                <!-- Comienzo de integrante -->
-                <div class="proyecto">
-                    <img src="img/riki.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Ricardo López-Crespo</h3>
-                        <p>Terrateniente. Su mente está en constante busca de la evolución en el arte del insulto y la ridiculización. Emprendedor y figura
-                            a seguir de los más jóvenes de la alta sociedad cordobesa. Tiene esbirros hasta en Marte.
-                        </p>
-                    </div>
-                </div>
-                <!-- Final de integrante -->
-                <!-- Comienzo de integrante -->
-                <div class="proyecto">
-                    <img src="img/polonio2.jpg" alt="">
-                    <div class="overlay">
-                        <h3>Guillermo Polonio</h3>
-                        <p style="font-size: 0.85em;">Ultra del Córdoba y geógrafo autodidacta: sabe más de cualquier ciudad que pisa que sus propios habitantes 
-                            (aunque solo haya parado a echar gasolina). Agrónomo de título, pero si le pones un almendro delante, lo 
-                            llama olivo. Firme detractor del Real Madrid  y experto en terrorismo... pero solo en simulaciones 
-                            (por ahora sin consecuencias penales). De toros también sabe. Grande por fuera, más grande aún por dentro 
-                            (aunque eso no siempre sea bueno).
-                        </p>
-                    </div>
-                </div>
-                <!-- Final de integrante -->
             </div>
-        </div>
-    </section>
+        </section>
 
-    
+        <!-- COLEGIADOS -->
+        <section class="seccion colegiados" id="colegiados">
+            <div class="contenedor">
+                <header class="seccion__cabecera">
+                    <p class="etiqueta">Registro oficial</p>
+                    <h2>Colegiados</h2>
+                    <p class="seccion__intro">Admitidos por la junta fundadora tras demostrar, sin lugar a dudas, que no tienen ni idea pero opinan igual.</p>
+                </header>
 
-    <!-- SECCION CONTACTO -->
-<section id="contacto" class="contacto">
-    <div class="contenido-seccion">
-        <h2>CONTACTO</h2>
-        <div class="fila">
-            <!-- Formulario -->
-            <div class="col">
-                <form method="post" action="contacto.php">
-                    <input type="text" name="nombre" placeholder="Your name">
-                    <input type="text" name="telefono" placeholder="Phone Number">
-                    <input type="text" name="email" placeholder="E-mail">
-                    <input type="text" name="asunto" placeholder="Issue">
-                    <textarea name="mensaje" cols="30" rows="10" placeholder="Message"></textarea>
-                    <button type="submit" name="submit">
-                        Send Message <i class="fa-solid fa-paper-plane"></i>
-                        <span class="overlay"></span>
-                    </button>
-                </form>
+                <!--
+                    PARA AÑADIR UN COLEGIADO: copia un bloque <article> completo, pégalo al final
+                    (antes de </div> de .rejilla--colegiados), cambia foto, nombre, cargo y bio.
+                    El número de colegiado se pone solo. Sube la foto a img/web/ (vertical, ~720px de ancho).
+                -->
+                <div class="rejilla rejilla--colegiados" id="lista-colegiados">
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/migue.jpg" alt="Miguel García" loading="lazy" width="675" height="900"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Miguel García</h3>
+                            <p class="carnet__cargo">Médico de Familia</p>
+                            <p class="carnet__bio">Especialista en contar historias de dudosa veracidad y siempre al más mínimo detalle,
+                                un chapas pero buena gente.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/alex2.jpg" alt="Alejandro Rodríguez" loading="lazy" width="720" height="762"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Alejandro Rodríguez</h3>
+                            <p class="carnet__cargo">Abogado</p>
+                            <p class="carnet__bio">De pensamientos intrusivos peligrosos, es un gran estudioso de cualquier tema y no tiene reparo
+                                en estudiarse una noche un tema para darte la chapa al siguiente.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/IMG-20240610-WA0015.jpg" alt="Antonio Montilla a caballo" loading="lazy" width="428" height="477"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Antonio Montilla</h3>
+                            <p class="carnet__cargo">Ingeniero Agrónomo · Marqués de Majaneque</p>
+                            <p class="carnet__bio">Caballista, cocinero y asistente oficial de cualquier foro o congreso donde vayan autoridades del sector.
+                                Conocido como "El Marqués de Majaneque", nunca te deja indiferente.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/sergio.jpg" alt="Sergio Bellido" loading="lazy" width="506" height="900"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Sergio Bellido</h3>
+                            <p class="carnet__cargo">Ingeniero Industrial</p>
+                            <p class="carnet__bio">Culo inquieto y resolutivo, de enreo fácil hasta las 5 de la mañana contando mentiras.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/gonza.jpg" alt="Álvaro González" loading="lazy" width="720" height="720"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Álvaro González</h3>
+                            <p class="carnet__cargo">Ingeniero Industrial</p>
+                            <p class="carnet__bio">Todavía no sabemos lo que es, sigue mintiendo. Dice que trabaja en Madrid pero sospechamos que lo tienen en algún sótano de
+                                la ciudad y solo lo dejan salir para las vacaciones a gastar dinero.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/floren.jpg" alt="El tito Floren" loading="lazy" width="720" height="701"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>El tito Floren</h3>
+                            <p class="carnet__cargo">Carnet en trámite</p>
+                            <p class="carnet__bio">Padre de todos nosotros, no le hemos podido dar todavía el carnet pero está en camino.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/pepiu.jpg" alt="Pepillo de la Peña" loading="lazy" width="506" height="900"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Pepillo de la Peña</h3>
+                            <p class="carnet__cargo">Ingeniero Mecánico</p>
+                            <p class="carnet__bio">Especialista en la Segunda Guerra Mundial, ofrece discusiones de alta intensidad en las que
+                                suele usar su derecho a la veracidad del 100% de su tarjeta. De fácil enfado pero carácter amigable y hospitalario siempre.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/cesar.jpg" alt="César Navarro" loading="lazy" width="675" height="900"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>César Navarro</h3>
+                            <p class="carnet__cargo">Ingeniero Agrónomo · CordoJerezano</p>
+                            <p class="carnet__bio">Amante de la buena comida, siempre es capaz de inventar una buena historia con tal de estar
+                                alrededor de una barra con cerveza y tapa. Trabajó muchos años en las giras del "Comandante Lara" y ahora se dedica a contarle
+                                esos chistes de cuñao a sus amigos. También hay que agradecerle que vele por nosotros.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/juanitomoreno.jpg" alt="Juanito Moreno" loading="lazy" width="675" height="900"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Juanito Moreno</h3>
+                            <p class="carnet__cargo">Podólogo</p>
+                            <p class="carnet__bio">De carácter rudo e incansable, nunca deja indiferente a nadie. No duda en usar su potente silbido para hacerse notar
+                                donde vaya y para el ejercicio del cortejo y posterior apareamiento. Un buen macaco.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/nacho1.jpg" alt="Nacho Cañete con la rana Gustavo" loading="lazy" width="675" height="900"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Nacho Cañete</h3>
+                            <p class="carnet__cargo">Ingeniero Agrónomo · El apuntaor</p>
+                            <p class="carnet__bio">Oficialmente el "apuntaor" (aquel que apunta el acta de la junta, o bien, maruja de nacimiento), siempre tiene el reflejo
+                                de captar la imagen en el momento preciso para usarlo como mofa también en el momento preciso. Amante del campo y de las
+                                tradiciones, nunca dice que no a una fiesta de pueblo.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/juanitosanchez.jpg" alt="Juanito Sánchez" loading="lazy" width="416" height="722"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Juanito Sánchez</h3>
+                            <p class="carnet__cargo">Rico</p>
+                            <p class="carnet__bio">Aunque no derrocha entomología como tal, su titularidad en cualquier festejo lo hace digno de estar en el
+                                colegio oficial, ya que no cuenta pero ha escuchado todas y cada una de las mentiras de los demás entomólogos.
+                                Seguimos sin saber por qué trabaja.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/agus2.jpg" alt="Agustín Calvo" loading="lazy" width="675" height="900"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Agustín Calvo</h3>
+                            <p class="carnet__cargo">Carpintero y maleante</p>
+                            <p class="carnet__bio">También conocido como "La sombra de Pedrique", su carrera de novillero se vio truncada por
+                                el típico esguince de rodilla y desde entonces, comenta sus batallitas de dudosa veracidad que acompaña con cerveza y vino.
+                                Desgraciadamente el peso de su apellido le está cayendo como una pesada losa, pero siempre estará Turquía.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/manuel2.jpg" alt="Manuel Moyano" loading="lazy" width="675" height="900"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Manuel Moyano</h3>
+                            <p class="carnet__cargo">Gestor logístico</p>
+                            <p class="carnet__bio">Aunque su aceptación por la comunidad entomológica ha sido complicada, se caracteriza por el constante deseo de
+                                conversar sobre bienes e inmuebles, empresas, pero sobre todo fincas de cultivo, siendo capaz de aburrir a su interlocutor en la
+                                mayoría de las ocasiones. Pese a ser monorrenal aguanta bien la fiesta, aunque hay momentos en los que se hace necesaria la
+                                participación de un intérprete.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/pablo.jpg" alt="Pablo Ruiz" loading="lazy" width="506" height="900"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Pablo Ruiz</h3>
+                            <p class="carnet__cargo">Podólogo</p>
+                            <p class="carnet__bio">Siempre de "picos" pardos, es capaz de convencerte de que cualquiera de tus dolencias proviene de algún problema
+                                en los pies, para posteriormente venderte su plantilla. Un poco chapas pero de un cacho pan.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/isaias.jpg" alt="Isaías López" loading="lazy" width="405" height="900"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Isaías López</h3>
+                            <p class="carnet__cargo">Filósofo</p>
+                            <p class="carnet__bio">No hay suficiente página para describir a tan inverosímil individuo, pues su mente viaja en dimensiones
+                                que ni siquiera el tiempo y el espacio se atreven a tocar. Con una ropa que claramente sigue los principios del caos,
+                                nuestro querido amigo tiene la capacidad de perderse en sus propios pensamientos... y en las esquinas de su propia casa.
+                                Raro, especial... bueno, al menos así lo catalogaría cualquiera que lo vea caminar de normal fumando de alguna hierba que ni el herbolario
+                                más atrevido conoce.
+                                Siempre dispuesto a reflexión profunda sobre el sentido de la vida, o
+                                sobre cómo los pensamientos más profundos siempre llegan después del tercer porro.
+                                Amigable como pocos, es de esos que te recibe con una sonrisa, un abrazo y una pregunta existencial que te deja dudando si
+                                deberías haber entrado en su órbita. Pero no te preocupes, si te pierdes en sus teorías sobre el destino y la causalidad,
+                                siempre te guiará de vuelta... bueno, eventualmente, cuando él también logre recordar cómo volver al tema.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/riki.jpg" alt="Ricardo López-Crespo" loading="lazy" width="405" height="900"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Ricardo López-Crespo</h3>
+                            <p class="carnet__cargo">Terrateniente</p>
+                            <p class="carnet__bio">Su mente está en constante busca de la evolución en el arte del insulto y la ridiculización. Emprendedor y figura
+                                a seguir de los más jóvenes de la alta sociedad cordobesa. Tiene esbirros hasta en Marte.</p>
+                        </div>
+                    </article>
+
+                    <article class="carnet">
+                        <div class="carnet__foto"><img src="img/web/polonio2.jpg" alt="Guillermo Polonio" loading="lazy" width="675" height="900"></div>
+                        <div class="carnet__cuerpo">
+                            <p class="carnet__num"></p>
+                            <h3>Guillermo Polonio</h3>
+                            <p class="carnet__cargo">Agrónomo de título · Geógrafo autodidacta</p>
+                            <p class="carnet__bio">Ultra del Córdoba: sabe más de cualquier ciudad que pisa que sus propios habitantes
+                                (aunque solo haya parado a echar gasolina). Agrónomo de título, pero si le pones un almendro delante, lo
+                                llama olivo. Firme detractor del Real Madrid y experto en terrorismo... pero solo en simulaciones
+                                (por ahora sin consecuencias penales). De toros también sabe. Grande por fuera, más grande aún por dentro
+                                (aunque eso no siempre sea bueno).</p>
+                        </div>
+                    </article>
+                </div>
             </div>
-            <!-- Mapa -->
-            <div class="col">
-                <img src="img/ubicacion.png" alt="">
-                <div class="info">
-                    <ul>
-                        <li>
-                            <i class="fa-solid fa-location-dot"></i>
-                            Córdoba, Spain
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-mobile-screen"></i>
-                            Tlf - 957846535 
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-envelope"></i>
-                            Email: entomologosdelmundo@colegioficial.com
-                        </li>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="seccion contacto" id="contacto">
+            <div class="contenedor contacto__grid">
+                <div class="contacto__texto">
+                    <p class="etiqueta">Secretaría</p>
+                    <h2>¿Quieres colegiarte?</h2>
+                    <p>Si crees que conoces a un entomólogo en potencia (o que lo eres), escríbele a la junta. Leemos todas las solicitudes;
+                        aprobarlas ya es otra cosa.</p>
+                    <ul class="contacto__datos">
+                        <li><span>Sede</span> Campus de Rabanales, Córdoba</li>
+                        <li><span>Horario</span> Cuando haya una barra cerca</li>
+                        <li><span>Requisito</span> Opinar de todo con total seguridad</li>
                     </ul>
                 </div>
+
+                <form class="formulario" name="contacto" method="POST" action="/gracias.html" data-netlify="true" netlify-honeypot="bot-field">
+                    <input type="hidden" name="form-name" value="contacto">
+                    <p class="oculto"><label>No rellenes esto: <input name="bot-field"></label></p>
+
+                    <label class="campo">
+                        <span>Nombre</span>
+                        <input type="text" name="nombre" autocomplete="name" required>
+                    </label>
+                    <label class="campo">
+                        <span>Email</span>
+                        <input type="email" name="email" autocomplete="email" inputmode="email" required>
+                    </label>
+                    <label class="campo">
+                        <span>Asunto</span>
+                        <input type="text" name="asunto" placeholder="Solicitud de colegiación…">
+                    </label>
+                    <label class="campo">
+                        <span>Mensaje</span>
+                        <textarea name="mensaje" rows="5" required></textarea>
+                    </label>
+                    <button class="boton boton--primario" type="submit">Enviar a la junta</button>
+                </form>
             </div>
-        </div>
-    </div>
-</section>
+        </section>
+    </main>
 
-
-    <!-- footer -->
-    <footer>
-        <a href="#inicio" class="arriba">
-            <i class="fa-solid fa-angles-up"></i>
-        </a>
-        <div class="redes">
-            <a href=""><i class="fa-brands fa-github"></i></a>
-            <a href=""><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href=""><i class="fa fa-twitter"></i></a>
-            <a href="#"><i class="fa-solid fa-rss"></i></a>
+    <!-- PIE -->
+    <footer class="pie">
+        <div class="contenedor pie__inner">
+            <img src="img/web/logo.png" alt="" width="56" height="53" loading="lazy">
+            <p class="pie__nombre">Colegio Oficial de Entomólogos del Mundo</p>
+            <p class="pie__lema">“De todo sabe y de nada entiende.”</p>
+            <p class="pie__legal">© <span id="anio">2026</span> · Sede en Córdoba, España · Institución sin ánimo de rigor</p>
+            <a class="pie__arriba" href="#inicio">Volver arriba ↑</a>
         </div>
     </footer>
 
-    <script src="script.js"></script>
-    <!-- Incluir la biblioteca jQuery -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <!-- Incluir la biblioteca Slick Carousel JavaScript -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
-
+    <script src="script.js" defer></script>
 </body>
 </html>
