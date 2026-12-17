@@ -97,13 +97,15 @@
                 iconSize: [ancho, 40],
                 iconAnchor: [ancho / 2, 20],
             });
-            L.marker(LUGARES[clave].coords, { icon: icono, riseOnHover: true })
+            L.marker(LUGARES[clave].coords, { icon: icono, riseOnHover: true, zIndexOffset: gente.length * 20 })
                 .bindPopup(popupLugar(clave), { maxWidth: 280, className: "pop-wrap" })
                 .addTo(capa);
-            limites.push(LUGARES[clave].coords);
+            // La vista general se centra en la península; lo de fuera (el Vaticano…) se ve al alejar o al elegir a alguien
+            const [lat, lng] = LUGARES[clave].coords;
+            if (lat > 35.5 && lat < 44 && lng > -10 && lng < 4) limites.push(LUGARES[clave].coords);
         });
 
-        if (limites.length) mapa.fitBounds(limites, { padding: [50, 50], maxZoom: 9 });
+        if (limites.length) mapa.fitBounds(limites, { padding: [40, 40], maxZoom: 9 });
         ficha.hidden = true;
     }
 
@@ -149,7 +151,7 @@
             <div>
                 <p class="ficha__nombre">${escapar(p.nombre)}</p>
                 <p><span>De</span> ${escapar(origen.nombre)}</p>
-                <p><span>Practica en</span> ${(p.practica || []).filter((s) => LUGARES[s.lugar]).map((s) => escapar(LUGARES[s.lugar].nombre)).join(" · ")}</p>
+                <p><span>Practica en</span> ${(p.practica || []).filter((s) => LUGARES[s.lugar]).map((s) => escapar(LUGARES[s.lugar].nombre)).join(" · ") || "Paradero desconocido"}</p>
             </div>`;
         ficha.hidden = false;
     }
