@@ -142,7 +142,12 @@
                 iconSize: [52, 52],
                 iconAnchor: [26, 26],
             }),
-        }).addTo(capa);
+        })
+            .bindPopup(() => {
+                const aqui = (p.practica || []).find((s) => s.lugar === p.origen);
+                return `<div class="pop"><p class="pop__lugar">${escapar(origen.nombre)}</p><p>${aqui ? "Su tierra y su zona de entomología" : "Su tierra"}${aqui && aqui.nota ? `: ${escapar(aqui.nota)}` : ""}</p></div>`;
+            }, { className: "pop-wrap" })
+            .addTo(capa);
 
         mapa.fitBounds(limites, { padding: [60, 60], maxZoom: 10 });
 
@@ -151,7 +156,7 @@
             <div>
                 <p class="ficha__nombre">${escapar(p.nombre)}</p>
                 <p><span>De</span> ${escapar(origen.nombre)}</p>
-                <p><span>Practica en</span> ${(p.practica || []).filter((s) => LUGARES[s.lugar]).map((s) => escapar(LUGARES[s.lugar].nombre)).join(" · ") || "Paradero desconocido"}</p>
+                <p><span>Practica la entomología en</span> ${(p.practica || []).filter((s) => LUGARES[s.lugar]).map((s) => escapar(LUGARES[s.lugar].nombre) + (s.nota ? ` (${escapar(s.nota)})` : "")).join(" · ") || "Paradero desconocido"}</p>
             </div>`;
         ficha.hidden = false;
     }
